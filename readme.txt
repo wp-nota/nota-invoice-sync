@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.24
+Stable tag: 0.1.25
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -190,6 +190,11 @@ Full logs are under WooCommerce → Status → Logs, source "nota-invoice-sync".
 7. Settings — Compliance export: a GoBD-ready CSV of every finalised invoice (available in Pro).
 
 == Changelog ==
+
+= 0.1.25 =
+* Changed: new look for the settings page — a header with the connection status and tabs (Connection, Invoicing, Content, Automation, Tools) instead of one long page. Notices from WordPress and other plugins now appear above the header instead of between the header and the settings. The settings themselves and how they are saved are unchanged.
+* Changed: the product's Lexware tab and the variation settings are grouped into Documents, Delivery and Customs; the Pro options are shown there as locked previews.
+* Changed: the Lexware box on the order screen shows the invoice number and status at the top with a larger "Open in Lexware Office" button. All buttons work as before.
 
 = 0.1.24 =
 * Fixed: on servers with a non-default PHP serialize_precision setting, prices went out with dozens of decimals (e.g. 10.7449999999999992…) although Lexware Office accepts at most 4. Request bodies are now always written with the shortest exact number (10.745).

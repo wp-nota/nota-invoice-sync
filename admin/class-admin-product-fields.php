@@ -62,84 +62,103 @@ class Nota_Inv_Admin_Product_Fields {
 	 * @return void
 	 */
 	public function render_tab_panel() {
-		echo '<div id="nota_inv_product_data" class="panel woocommerce_options_panel">';
-		echo '<div class="options_group">';
+		echo '<div id="nota_inv_product_data" class="panel woocommerce_options_panel nota-inv-product nota-inv-locked">';
 
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'Lexware supply date (days)', 'nota-invoice-sync' ) . '</label>';
-		echo '<input type="number" class="short" style="opacity:.55;" disabled="disabled" placeholder="0" />';
-		echo '<span style="margin:0 6px;color:#8c8f94;">' . esc_html__( 'to', 'nota-invoice-sync' ) . '</span>';
-		echo '<input type="number" class="short" style="opacity:.55;" disabled="disabled" placeholder="—" />';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'Invoice line description', 'nota-invoice-sync' ) . '</label>';
-		echo '<textarea class="short" rows="2" style="width:50%;opacity:.55;" disabled="disabled"></textarea>';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'Lexware unit', 'nota-invoice-sync' ) . '</label>';
-		echo '<select style="opacity:.55;" disabled="disabled"><option>' . esc_html__( 'Default (Stück)', 'nota-invoice-sync' ) . '</option></select>';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'Supply type', 'nota-invoice-sync' ) . '</label>';
-		echo '<select style="opacity:.55;" disabled="disabled"><option>' . esc_html__( 'Automatic (virtual product = service)', 'nota-invoice-sync' ) . '</option></select>';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'HS code (customs tariff number)', 'nota-invoice-sync' ) . '</label>';
-		echo '<input type="text" class="short" style="opacity:.55;" disabled="disabled" placeholder="3307 49 00" />';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<label>' . esc_html__( 'Country of origin', 'nota-invoice-sync' ) . '</label>';
-		echo '<select style="opacity:.55;" disabled="disabled"><option>' . esc_html__( '— none —', 'nota-invoice-sync' ) . '</option></select>';
-		echo '</p>';
-
-		echo '<p class="form-field">';
-		echo '<span class="description">';
+		echo '<div class="nota-inv-product-locked">';
+		echo '<p><span class="nota-inv-pro-tag">PRO</span> ';
 		printf(
 			/* translators: %s: link to Nota Invoice Sync Pro. */
 			esc_html__( 'Per-product delivery date, invoice line text, unit (kg, Liter, Stunde …), service or goods, and customs data (HS code, country of origin) — %s', 'nota-invoice-sync' ),
 			'<a href="' . esc_url( Nota_Inv_Admin_Pro_Link::info_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'available in Nota Invoice Sync Pro', 'nota-invoice-sync' ) . ' →</a>'
 		);
-		echo '</span>';
 		echo '</p>';
-
-		echo '<p class="form-field"><span class="description">' . Nota_Inv_Admin_Pro_Link::trial_html() . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_url()/esc_html__().
-
+		echo '<p>' . Nota_Inv_Admin_Pro_Link::trial_html() . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_url()/esc_html__().
 		echo '</div>';
+
+		self::locked_sections( false );
+
 		echo '</div>';
 	}
 
 	/**
-	 * Disabled fields on each variation row. No link here — the explanation
-	 * and the one Pro link already live once on the Lexware tab above,
-	 * repeating a full sentence on every variation row would be excessive.
+	 * The variation card in its closed state, same shape as in Pro. Every
+	 * field inside is disabled and unnamed.
 	 *
 	 * @return void
 	 */
 	public function render_variation_teaser() {
-		echo '<div class="form-row form-row-full">';
-		echo '<label>' . esc_html__( 'Lexware supply date (days)', 'nota-invoice-sync' ) . ' <span style="color:#8c8f94;">(Pro)</span></label>';
-		echo '<input type="number" class="short" style="opacity:.55;" disabled="disabled" placeholder="0" />';
-		echo '<span style="margin:0 6px;color:#8c8f94;">' . esc_html__( 'to', 'nota-invoice-sync' ) . '</span>';
-		echo '<input type="number" class="short" style="opacity:.55;" disabled="disabled" placeholder="—" />';
+		echo '<details class="nota-inv-var nota-inv-locked">';
+		echo '<summary>';
+		echo '<span class="dashicons dashicons-media-spreadsheet" aria-hidden="true"></span>';
+		echo '<span class="nota-inv-var-title">' . esc_html__( 'Lexware', 'nota-invoice-sync' ) . '</span>';
+		echo '<span class="nota-inv-pro-tag">PRO</span>';
+		echo '</summary>';
+		echo '<div class="nota-inv-var-body">';
+		self::locked_sections( true );
 		echo '</div>';
-		echo '<div class="form-row form-row-full">';
-		echo '<label>' . esc_html__( 'Invoice line description', 'nota-invoice-sync' ) . ' <span style="color:#8c8f94;">(Pro)</span></label>';
-		echo '<textarea class="short" rows="2" style="width:100%;opacity:.55;" disabled="disabled"></textarea>';
-		echo '</div>';
-		echo '<div class="form-row form-row-full">';
-		echo '<label>' . esc_html__( 'Lexware unit', 'nota-invoice-sync' ) . ' <span style="color:#8c8f94;">(Pro)</span> ';
-		echo '<select style="opacity:.55;" disabled="disabled"><option>' . esc_html__( 'Default (Stück)', 'nota-invoice-sync' ) . '</option></select></label>';
-		echo '</div>';
-		echo '<div class="form-row form-row-full">';
-		echo '<label>' . esc_html__( 'Supply type', 'nota-invoice-sync' ) . ' <span style="color:#8c8f94;">(Pro)</span> ';
-		echo '<select style="opacity:.55;" disabled="disabled"><option>' . esc_html__( 'Automatic (virtual product = service)', 'nota-invoice-sync' ) . '</option></select></label>';
-		echo '<label style="margin-left:14px;">' . esc_html__( 'HS code', 'nota-invoice-sync' ) . ' <span style="color:#8c8f94;">(Pro)</span> ';
-		echo '<input type="text" class="short" style="opacity:.55;" disabled="disabled" /></label>';
-		echo '</div>';
+		echo '</details>';
+	}
+
+	/**
+	 * The three sections of disabled fields shared by the tab and the
+	 * variation card. No name attributes: nothing is ever posted.
+	 *
+	 * @param bool $compact True inside a variation card (no section hints).
+	 * @return void
+	 */
+	private static function locked_sections( $compact ) {
+		$sections = array(
+			array(
+				'media-text',
+				__( 'Documents', 'nota-invoice-sync' ),
+				__( 'How this product\'s line reads on invoices, delivery notes and credit notes.', 'nota-invoice-sync' ),
+				array(
+					array( __( 'Invoice line description', 'nota-invoice-sync' ), '<textarea rows="2" disabled="disabled"></textarea>', true ),
+					array( __( 'Lexware unit', 'nota-invoice-sync' ), '<select disabled="disabled"><option>' . esc_html__( 'Default (Stück)', 'nota-invoice-sync' ) . '</option></select>', false ),
+				),
+			),
+			array(
+				'car',
+				__( 'Delivery', 'nota-invoice-sync' ),
+				__( 'Goods or service, and the supply date shown on the invoice.', 'nota-invoice-sync' ),
+				array(
+					array( __( 'Supply type', 'nota-invoice-sync' ), '<select disabled="disabled"><option>' . esc_html__( 'Automatic (virtual product = service)', 'nota-invoice-sync' ) . '</option></select>', true ),
+					array( __( 'Lexware supply date (days)', 'nota-invoice-sync' ), '<input type="number" disabled="disabled" placeholder="0" />', false ),
+					array( __( 'Range end (days)', 'nota-invoice-sync' ), '<input type="number" disabled="disabled" placeholder="—" />', false ),
+				),
+			),
+			array(
+				'admin-site-alt3',
+				__( 'Customs', 'nota-invoice-sync' ),
+				__( 'Printed on invoice and delivery note lines for shipments outside the EU.', 'nota-invoice-sync' ),
+				array(
+					array( __( 'HS code (customs tariff number)', 'nota-invoice-sync' ), '<input type="text" disabled="disabled" placeholder="3307 49 00" />', false ),
+					array( __( 'Country of origin', 'nota-invoice-sync' ), '<select disabled="disabled"><option>' . esc_html__( '— none —', 'nota-invoice-sync' ) . '</option></select>', false ),
+				),
+			),
+		);
+
+		foreach ( $sections as $section ) {
+			list( $icon, $title, $hint, $fields ) = $section;
+
+			echo '<div class="nota-inv-psec">';
+			echo '<div class="nota-inv-psec-head">';
+			echo '<span class="nota-inv-psec-title"><span class="dashicons dashicons-' . esc_attr( $icon ) . '" aria-hidden="true"></span>' . esc_html( $title ) . '</span>';
+			if ( ! $compact ) {
+				echo '<span class="nota-inv-psec-hint">' . esc_html( $hint ) . '</span>';
+			}
+			echo '</div>';
+			echo '<div class="nota-inv-psec-fields">';
+
+			foreach ( $fields as $field ) {
+				list( $label, $control, $wide ) = $field;
+				echo '<div class="nota-inv-pfield' . ( $wide ? ' is-wide' : '' ) . '">';
+				echo '<label>' . esc_html( $label ) . '</label>';
+				echo $control; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, option texts escaped above.
+				echo '</div>';
+			}
+
+			echo '</div></div>';
+		}
 	}
 }

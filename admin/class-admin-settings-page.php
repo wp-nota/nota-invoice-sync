@@ -198,6 +198,35 @@ class Nota_Inv_Admin_Settings_Page {
 	}
 
 	/**
+	 * The page's tabs: each one shows the card(s) marked with the same
+	 * data-nota-panel value. Only a display grouping — every field stays
+	 * in the one form and is submitted whichever tab is open.
+	 *
+	 * @return array<string, array{label: string, icon: string, anchor: string}>
+	 */
+	private function tabs() {
+		return array(
+			'connection' => array( 'label' => __( 'Connection', 'nota-invoice-sync' ), 'icon' => 'admin-network', 'anchor' => 'nota-inv-section-connection' ),
+			'invoicing'  => array( 'label' => __( 'Invoicing', 'nota-invoice-sync' ), 'icon' => 'clock', 'anchor' => 'nota-inv-section-trigger' ),
+			'content'    => array( 'label' => __( 'Content', 'nota-invoice-sync' ), 'icon' => 'media-document', 'anchor' => 'nota-inv-section-content' ),
+			'automation' => array( 'label' => __( 'Automation', 'nota-invoice-sync' ), 'icon' => 'update', 'anchor' => 'nota-inv-section-automation' ),
+			'tools'      => array( 'label' => __( 'Tools', 'nota-invoice-sync' ), 'icon' => 'admin-tools', 'anchor' => 'nota-inv-section-diagnostics' ),
+		);
+	}
+
+	/**
+	 * Tab to open: the one that was open when the form was saved, else the first.
+	 *
+	 * @return string
+	 */
+	private function active_tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- only picks which tab is shown after a save (checked against the fixed list below); nothing is stored. The save itself is nonce-checked in maybe_handle_post().
+		$tab = isset( $_POST['nota_inv_tab'] ) ? sanitize_key( wp_unslash( $_POST['nota_inv_tab'] ) ) : '';
+
+		return array_key_exists( $tab, $this->tabs() ) ? $tab : 'connection';
+	}
+
+	/**
 	 * Render the page.
 	 *
 	 * @return void
@@ -206,24 +235,39 @@ class Nota_Inv_Admin_Settings_Page {
 		$settings = Nota_Inv_Settings::instance();
 		$s        = $settings->all();
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'Nota Invoice Sync for Lexware Office', 'nota-invoice-sync' ); ?></h1>
+		<?php $active_tab = $this->active_tab(); ?>
+		<div class="wrap nota-inv-settings" data-active-tab="<?php echo esc_attr( $active_tab ); ?>">
+			<?php /* WordPress moves admin notices right after this marker — above the band, never inside the page. */ ?>
+			<hr class="wp-header-end" />
+			<header class="nota-inv-band">
+				<div class="nota-inv-band-top">
+					<?php echo self::logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?>
+					<div class="nota-inv-brand">Nota Invoice Sync<small><?php echo esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></small></div>
+					<div class="nota-inv-band-meta">v<?php echo esc_html( NOTA_INV_VERSION ); ?></div>
+				</div>
+				<div class="nota-inv-hero">
+					<div class="nota-inv-hero-text">
+						<h1><?php esc_html_e( 'Lexware Invoices', 'nota-invoice-sync' ); ?></h1>
+						<p><?php esc_html_e( 'Creates Lexware Office invoices from your WooCommerce orders.', 'nota-invoice-sync' ); ?></p>
+					</div>
+					<div class="nota-inv-hero-status"><?php $this->render_status_badge(); ?></div>
+				</div>
+				<nav class="nota-inv-tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'nota-invoice-sync' ); ?>">
+					<?php foreach ( $this->tabs() as $tab => $info ) : ?>
+						<a href="#<?php echo esc_attr( $info['anchor'] ); ?>" class="nota-inv-tab<?php echo $tab === $active_tab ? ' is-active' : ''; ?>" data-nota-tab="<?php echo esc_attr( $tab ); ?>"><span class="dashicons dashicons-<?php echo esc_attr( $info['icon'] ); ?>" aria-hidden="true"></span><?php echo esc_html( $info['label'] ); ?></a>
+					<?php endforeach; ?>
+				</nav>
+			</header>
+			<div class="nota-inv-body">
 
 			<?php settings_errors( self::SLUG ); ?>
 			<?php $this->render_test_result(); ?>
 
-			<nav class="nota-inv-nav">
-				<a href="#nota-inv-section-connection"><?php esc_html_e( 'Connection', 'nota-invoice-sync' ); ?></a>
-				<a href="#nota-inv-section-trigger"><?php esc_html_e( 'When to create invoices', 'nota-invoice-sync' ); ?></a>
-				<a href="#nota-inv-section-content"><?php esc_html_e( 'Invoice content', 'nota-invoice-sync' ); ?></a>
-				<a href="#nota-inv-section-automation"><?php esc_html_e( 'Automation', 'nota-invoice-sync' ); ?></a>
-				<a href="#nota-inv-section-diagnostics"><?php esc_html_e( 'Diagnostics', 'nota-invoice-sync' ); ?></a>
-			</nav>
-
 			<form method="post" action="">
 				<?php wp_nonce_field( self::NONCE ); ?>
+				<input type="hidden" name="nota_inv_tab" id="nota-inv-active-tab" value="<?php echo esc_attr( $active_tab ); ?>" />
 
-				<div class="nota-inv-card" id="nota-inv-section-connection">
+				<div class="nota-inv-card" id="nota-inv-section-connection" data-nota-panel="connection">
 				<h2 class="title"><span class="dashicons dashicons-admin-network"></span> <?php esc_html_e( 'Connection', 'nota-invoice-sync' ); ?></h2>
 				<p class="description">
 					<?php esc_html_e( 'When an invoice is created, the customer\'s name, address, email and order contents are sent to Lexware Office (Haufe-Lexware GmbH & Co. KG), where they are stored under Lexware\'s own privacy policy and, once finalised, retained for eight years as required by German tax law (§ 147 AO, § 14b UStG). A suggested text for your privacy policy is available under Settings → Privacy → Policy Guide.', 'nota-invoice-sync' ); ?>
@@ -268,7 +312,7 @@ class Nota_Inv_Admin_Settings_Page {
 				</table>
 				</div>
 
-				<div class="nota-inv-card" id="nota-inv-section-trigger">
+				<div class="nota-inv-card" id="nota-inv-section-trigger" data-nota-panel="invoicing">
 				<h2 class="title"><span class="dashicons dashicons-clock"></span> <?php esc_html_e( 'When to create invoices', 'nota-invoice-sync' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -319,7 +363,7 @@ class Nota_Inv_Admin_Settings_Page {
 				</table>
 				</div>
 
-				<div class="nota-inv-card" id="nota-inv-section-content">
+				<div class="nota-inv-card" id="nota-inv-section-content" data-nota-panel="content">
 				<h2 class="title"><span class="dashicons dashicons-media-document"></span> <?php esc_html_e( 'Invoice content', 'nota-invoice-sync' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -523,7 +567,7 @@ class Nota_Inv_Admin_Settings_Page {
 				// carries no name attribute — nothing here is read on save and
 				// none of the features below have any code in this edition.
 				?>
-				<div class="nota-inv-card" id="nota-inv-section-automation">
+				<div class="nota-inv-card" id="nota-inv-section-automation" data-nota-panel="automation">
 				<h2 class="title"><span class="dashicons dashicons-update"></span> <?php esc_html_e( 'Automation', 'nota-invoice-sync' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -617,7 +661,7 @@ class Nota_Inv_Admin_Settings_Page {
 				<?php Nota_Inv_Admin_Pro_Link::render_trial_line(); ?>
 				</div>
 
-				<div class="nota-inv-card" id="nota-inv-section-diagnostics">
+				<div class="nota-inv-card" id="nota-inv-section-diagnostics" data-nota-panel="tools">
 				<h2 class="title"><span class="dashicons dashicons-admin-tools"></span> <?php esc_html_e( 'Diagnostics', 'nota-invoice-sync' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -707,7 +751,7 @@ class Nota_Inv_Admin_Settings_Page {
 			// name attribute, so nothing is ever posted — no export code
 			// exists anywhere in this edition.
 			?>
-			<div class="nota-inv-card">
+			<div class="nota-inv-card" data-nota-panel="tools">
 			<h2 class="title"><span class="dashicons dashicons-media-spreadsheet"></span> <?php esc_html_e( 'Compliance export', 'nota-invoice-sync' ); ?></h2>
 			<p class="description">
 				<?php esc_html_e( 'A CSV listing every order with a finalised Lexware Office invoice — invoice number, status, e-invoice format, amounts, payment date and any credit notes, ready to hand to your Steuerberater or keep as a GoBD audit reference.', 'nota-invoice-sync' ); ?>
@@ -734,8 +778,21 @@ class Nota_Inv_Admin_Settings_Page {
 			</p>
 			<?php Nota_Inv_Admin_Pro_Link::render_trial_line(); ?>
 			</div>
+			</div><!-- /.nota-inv-body -->
 		</div>
 		<?php
+	}
+
+	/**
+	 * The "nota." brand mark — same as in Nota Backup & Restore.
+	 *
+	 * @return string Static SVG.
+	 */
+	private static function logo() {
+		return '<svg class="nota-inv-logo" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="nota">'
+			. '<rect width="40" height="40" rx="9" fill="#4B1E96"/>'
+			. '<text x="5" y="24.5" textLength="24.5" lengthAdjust="spacingAndGlyphs" fill="#fff" font-family="Segoe UI,system-ui,-apple-system,Arial,sans-serif" font-weight="800" font-size="12.5">nota</text>'
+			. '<rect x="30.8" y="20" width="4.2" height="4.2" rx="1" fill="#E5577A"/></svg>';
 	}
 
 	/**

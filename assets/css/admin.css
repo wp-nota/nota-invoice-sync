@@ -54,22 +54,6 @@
 	color: #50575e;
 }
 
-.nota-inv-nav {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 18px;
-	margin: 0 0 20px;
-	padding: 10px 14px;
-	background: #fff;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-}
-
-.nota-inv-nav a {
-	text-decoration: none;
-	font-size: 13px;
-}
-
 .nota-inv-card {
 	background: #fff;
 	border: 1px solid #dcdcde;
@@ -138,5 +122,635 @@
 
 #woocommerce-product-data ul.wc-tabs li.nota_inv_options a::before {
 	font-family: "Dashicons";
-	content: "\f496"; /* dashicons-media-spreadsheet — codepoint from memory, not verified against a live render */
+	content: "\f495"; /* dashicons-media-spreadsheet, from wp-includes/css/dashicons.css */
+}
+
+/*
+ * Product data: the Lexware tab and the Lexware card on each variation.
+ * Every rule is scoped to the plugin's own markup inside the product data
+ * box, so WooCommerce's own fields and other plugins' fields keep their look.
+ */
+#woocommerce-product-data .nota-inv-product {
+	padding-bottom: 8px;
+}
+
+#woocommerce-product-data .nota-inv-product-intro {
+	margin: 12px 16px 4px;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #50575e;
+}
+
+#woocommerce-product-data .nota-inv-psec {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 16px;
+	padding: 14px 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+#woocommerce-product-data .nota-inv-psec-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+#woocommerce-product-data .nota-inv-psec-title .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-psec-hint {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-psec-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 16px;
+	align-content: start;
+}
+
+#woocommerce-product-data .nota-inv-pfield.is-wide,
+#woocommerce-product-data .nota-inv-psec-fields > .nota-inv-pnote {
+	grid-column: 1 / -1;
+}
+
+#woocommerce-product-data .nota-inv-pfield label {
+	float: none;
+	display: block;
+	width: auto;
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+	color: #1d2327;
+}
+
+#woocommerce-product-data .nota-inv-pfield input[type="text"],
+#woocommerce-product-data .nota-inv-pfield input[type="number"],
+#woocommerce-product-data .nota-inv-pfield select,
+#woocommerce-product-data .nota-inv-pfield textarea {
+	float: none;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+#woocommerce-product-data .nota-inv-pfield textarea {
+	height: auto;
+	min-height: 56px;
+	line-height: 1.5;
+}
+
+#woocommerce-product-data .nota-inv-unit-control {
+	display: flex;
+	gap: 6px;
+}
+
+#woocommerce-product-data .nota-inv-unit-control select,
+#woocommerce-product-data .nota-inv-unit-control .nota-inv-unit-custom {
+	flex: 1 1 50%;
+	min-width: 0;
+}
+
+#woocommerce-product-data .nota-inv-phelp,
+#woocommerce-product-data .nota-inv-pparent,
+#woocommerce-product-data .nota-inv-pnote {
+	margin: 4px 0 0;
+	padding: 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-pparent {
+	color: #996800;
+}
+
+#woocommerce-product-data .nota-inv-pro-tag {
+	padding: 0 8px;
+	border-radius: 10px;
+	background: #f0eefc;
+	color: #3c3489;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+#woocommerce-product-data .nota-inv-product-locked {
+	margin: 12px 16px 4px;
+	padding: 10px 12px;
+	border-radius: 4px;
+	background: #f6f7f7;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+#woocommerce-product-data .nota-inv-product-locked p {
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+#woocommerce-product-data .nota-inv-product-locked p + p {
+	margin-top: 4px;
+}
+
+#woocommerce-product-data .nota-inv-locked input,
+#woocommerce-product-data .nota-inv-locked select,
+#woocommerce-product-data .nota-inv-locked textarea {
+	opacity: 0.6;
+}
+
+/* Variation card: closed by default, a summary of the variation's own values. */
+#woocommerce-product-data .nota-inv-var {
+	clear: both;
+	margin: 12px 0 4px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+#woocommerce-product-data .nota-inv-var > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: 4px;
+	background: #f6f7f7;
+	font-size: 13px;
+	line-height: 22px;
+	cursor: pointer;
+	list-style: none;
+}
+
+#woocommerce-product-data .nota-inv-var > summary::-webkit-details-marker {
+	display: none;
+}
+
+#woocommerce-product-data .nota-inv-var > summary::after {
+	content: "\f347"; /* dashicons-arrow-down-alt2, from wp-includes/css/dashicons.css */
+	margin-left: auto;
+	font-family: dashicons;
+	font-size: 16px;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-var[open] > summary {
+	border-bottom: 1px solid #dcdcde;
+	border-radius: 4px 4px 0 0;
+}
+
+#woocommerce-product-data .nota-inv-var[open] > summary::after {
+	content: "\f343"; /* dashicons-arrow-up-alt2 */
+}
+
+#woocommerce-product-data .nota-inv-var > summary .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-var-title {
+	font-weight: 600;
+}
+
+#woocommerce-product-data .nota-inv-chip {
+	padding: 0 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	background: #fff;
+	font-size: 12px;
+	line-height: 20px;
+	color: #50575e;
+}
+
+#woocommerce-product-data .nota-inv-var-empty {
+	font-size: 12px;
+	color: #787c82;
+}
+
+#woocommerce-product-data .nota-inv-var-body .nota-inv-product-intro {
+	margin: 10px 12px 0;
+}
+
+#woocommerce-product-data .nota-inv-var .nota-inv-psec {
+	grid-template-columns: 140px minmax(0, 1fr);
+	padding: 12px;
+}
+
+@media screen and (max-width: 1100px) {
+	#woocommerce-product-data .nota-inv-psec,
+	#woocommerce-product-data .nota-inv-var .nota-inv-psec {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	#woocommerce-product-data .nota-inv-psec-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/*
+ * Settings page: brand band (same look as Nota Backup & Restore), hero,
+ * tabs on the band and the page body. Cards are hidden only once admin.js
+ * has set up the tabs (.nota-inv-tabs-ready); without it all cards show.
+ * Other plugins' notices are moved by WordPress to the hr.wp-header-end,
+ * which sits above the band — so they never land inside the page.
+ */
+.nota-inv-settings {
+	--nota-ink: #13203b;
+	--nota-ink-3: #2a3c61;
+	--nota-canvas: #f2f4f7;
+	--nota-line: #e3e7ee;
+	--nota-text: #1b2333;
+	--nota-muted: #5e6b80;
+	--nota-accent: #3355e0;
+	--nota-gold: #b8892e;
+	max-width: 1180px;
+}
+
+.nota-inv-settings hr.wp-header-end {
+	margin: 0;
+	border: 0;
+	height: 0;
+}
+
+.nota-inv-settings > .notice,
+.nota-inv-settings > div.updated,
+.nota-inv-settings > div.error {
+	margin: 0 0 12px;
+}
+
+.nota-inv-band {
+	margin-top: 10px;
+	padding: 22px 26px 0;
+	border-radius: 14px 14px 0 0;
+	background: var(--nota-ink);
+	color: #fff;
+}
+
+.nota-inv-band-top {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.nota-inv-logo {
+	display: block;
+	flex: none;
+	border-radius: 9px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.nota-inv-brand {
+	font-size: 16px;
+	font-weight: 650;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.nota-inv-brand small {
+	display: block;
+	color: #aeb9cf;
+	font-size: 12px;
+	font-weight: 400;
+	letter-spacing: 0;
+}
+
+.nota-inv-pro-pill {
+	padding: 2px 7px;
+	border-radius: 5px;
+	background: linear-gradient(180deg, #e2bc6a, var(--nota-gold));
+	color: #1d1405;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.nota-inv-band-meta {
+	margin-left: auto;
+	color: #aeb9cf;
+	font-size: 12.5px;
+}
+
+.nota-inv-hero {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 18px;
+	margin-top: 24px;
+}
+
+.nota-inv-settings .nota-inv-hero h1 {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.nota-inv-hero p {
+	max-width: 70ch;
+	margin: 6px 0 0;
+	color: #c2cbdd;
+	font-size: 13.5px;
+}
+
+.nota-inv-hero-status {
+	flex: none;
+}
+
+.nota-inv-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin-top: 20px;
+}
+
+.nota-inv-settings .nota-inv-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border-radius: 9px 9px 0 0;
+	color: #c2cbdd;
+	font-size: 13.5px;
+	font-weight: 550;
+	text-decoration: none;
+}
+
+.nota-inv-settings .nota-inv-tab .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+.nota-inv-settings .nota-inv-tab:hover {
+	color: #fff;
+}
+
+.nota-inv-settings .nota-inv-tab:focus {
+	color: #fff;
+	box-shadow: none;
+	outline: 2px solid #8fa6f5;
+	outline-offset: -2px;
+}
+
+.nota-inv-settings .nota-inv-tab.is-active {
+	background: var(--nota-canvas);
+	color: var(--nota-ink);
+}
+
+.nota-inv-settings .nota-inv-tab.is-active .dashicons {
+	color: var(--nota-accent);
+}
+
+.nota-inv-body {
+	padding: 22px;
+	border: 1px solid var(--nota-line);
+	border-top: 0;
+	border-radius: 0 0 14px 14px;
+	background: var(--nota-canvas);
+}
+
+.nota-inv-body > .notice,
+.nota-inv-body > div.updated,
+.nota-inv-body > div.error {
+	margin: 0 0 12px;
+}
+
+.nota-inv-settings .nota-inv-card {
+	margin-bottom: 18px;
+	border-color: var(--nota-line);
+	border-radius: 10px;
+}
+
+.nota-inv-settings .nota-inv-card > h2.title {
+	color: var(--nota-text);
+	font-size: 15px;
+	font-weight: 650;
+	border-bottom-color: var(--nota-line);
+}
+
+.nota-inv-settings .nota-inv-card > .submit,
+.nota-inv-body > form > .submit {
+	margin-bottom: 0;
+}
+
+.nota-inv-tabs-ready [data-nota-panel]:not(.is-active) {
+	display: none;
+}
+
+@media screen and (max-width: 782px) {
+	.nota-inv-band {
+		padding: 18px 16px 0;
+	}
+
+	.nota-inv-hero {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.nota-inv-settings .nota-inv-hero h1 {
+		font-size: 23px;
+	}
+
+	.nota-inv-settings .nota-inv-tab {
+		padding: 9px 11px;
+	}
+
+	.nota-inv-body {
+		padding: 14px;
+	}
+}
+
+/*
+ * Order screen: the Lexware Office box (meta box id nota-inv-invoice).
+ * Layout only — every link, button and confirm() inside it is unchanged.
+ */
+#nota-inv-invoice .nota-inv-testmode {
+	margin: 0 0 10px;
+	padding: 6px 10px;
+	border-radius: 3px;
+	background: #fcf3e3;
+	color: #6e4c00;
+	font-size: 12px;
+}
+
+#nota-inv-invoice .nota-inv-head {
+	margin: 0 0 10px;
+}
+
+#nota-inv-invoice .nota-inv-head-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+#nota-inv-invoice .nota-inv-number {
+	margin-right: 2px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+#nota-inv-invoice .nota-inv-head-desc {
+	margin: 6px 0 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+#nota-inv-invoice .nota-inv-actions .button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+#nota-inv-invoice .nota-inv-actions .button .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+#nota-inv-invoice .nota-inv-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 0 0 10px;
+	font-size: 12px;
+}
+
+#nota-inv-invoice .nota-inv-empty {
+	margin-top: 0;
+	color: #646970;
+}
+
+#nota-inv-invoice .nota-inv-create {
+	margin: 10px 0;
+}
+
+#nota-inv-invoice .nota-inv-create .button-primary {
+	width: 100%;
+	text-align: center;
+}
+
+#nota-inv-invoice details.nota-inv-doc {
+	margin: 0 -12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+#nota-inv-invoice details.nota-inv-doc:first-of-type {
+	margin-top: 14px;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	cursor: pointer;
+	list-style: none;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary::-webkit-details-marker {
+	display: none;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary::after {
+	content: "\f347"; /* dashicons-arrow-down-alt2 */
+	margin-left: 4px;
+	font-family: "Dashicons";
+	color: #8c8f94;
+}
+
+#nota-inv-invoice .nota-inv-doc[open] > summary::after {
+	content: "\f343"; /* dashicons-arrow-up-alt2 */
+}
+
+#nota-inv-invoice .nota-inv-doc > summary:hover,
+#nota-inv-invoice .nota-inv-doc > summary:focus-visible {
+	background: #f6f7f7;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary .dashicons {
+	color: #787c82;
+}
+
+#nota-inv-invoice .nota-inv-doc-title {
+	flex: none;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary .nota-inv-badge {
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-left: auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary .dashicons {
+	flex: none;
+}
+
+#nota-inv-invoice .nota-inv-doc-body {
+	padding: 0 12px 10px;
+}
+
+#nota-inv-invoice .nota-inv-doc-body > p:first-child {
+	margin-top: 0;
+}
+
+/* Free edition: Pro teasers inside the order box. */
+#nota-inv-invoice .nota-inv-pro-tag {
+	padding: 0 8px;
+	border-radius: 10px;
+	background: #f0eefc;
+	color: #3c3489;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+}
+
+#nota-inv-invoice .nota-inv-doc > summary .nota-inv-pro-tag {
+	margin-left: auto;
+}
+
+#nota-inv-invoice .nota-inv-locked > summary .nota-inv-doc-title {
+	color: #646970;
+}
+
+#nota-inv-invoice .nota-inv-locked-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+#nota-inv-invoice .nota-inv-trial {
+	margin: 0 -12px -12px;
+	padding: 2px 12px 4px;
+	border-top: 1px solid #f0f0f1;
 }

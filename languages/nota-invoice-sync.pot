@@ -1073,3 +1073,51 @@ msgstr ""
 #: includes/class-invoice-service.php
 msgid "Lexware Office did not answer the request in time, but the invoice had been created there — it was linked to this order and not sent a second time."
 msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Documents"
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "How this product's line reads on invoices, delivery notes and credit notes."
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Delivery"
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Goods or service, and the supply date shown on the invoice."
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Customs"
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Printed on invoice and delivery note lines for shipments outside the EU."
+msgstr ""
+
+#: admin/class-admin-product-fields.php
+msgid "Range end (days)"
+msgstr ""
+
+#: admin/class-admin-settings-page.php
+msgid "Invoicing"
+msgstr ""
+
+#: admin/class-admin-settings-page.php
+msgid "Content"
+msgstr ""
+
+#: admin/class-admin-settings-page.php
+msgid "Tools"
+msgstr ""
+
+#: admin/class-admin-settings-page.php
+msgid "Creates Lexware Office invoices from your WooCommerce orders."
+msgstr ""
+
+#: admin/class-admin-settings-page.php
+msgid "Settings sections"
+msgstr ""

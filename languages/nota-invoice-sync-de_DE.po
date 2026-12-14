@@ -1073,3 +1073,51 @@ msgstr "Lexware Office hat nicht rechtzeitig geantwortet, daher ist nicht sicher
 #: includes/class-invoice-service.php
 msgid "Lexware Office did not answer the request in time, but the invoice had been created there — it was linked to this order and not sent a second time."
 msgstr "Lexware Office hat nicht rechtzeitig auf die Anfrage geantwortet, die Rechnung wurde dort aber erstellt – sie wurde mit dieser Bestellung verknüpft und kein zweites Mal gesendet."
+
+#: admin/class-admin-product-fields.php
+msgid "Documents"
+msgstr "Belege"
+
+#: admin/class-admin-product-fields.php
+msgid "How this product's line reads on invoices, delivery notes and credit notes."
+msgstr "So erscheint die Position dieses Produkts auf Rechnungen, Lieferscheinen und Gutschriften."
+
+#: admin/class-admin-product-fields.php
+msgid "Delivery"
+msgstr "Lieferung"
+
+#: admin/class-admin-product-fields.php
+msgid "Goods or service, and the supply date shown on the invoice."
+msgstr "Ware oder Dienstleistung und das auf der Rechnung angezeigte Leistungsdatum."
+
+#: admin/class-admin-product-fields.php
+msgid "Customs"
+msgstr "Zoll"
+
+#: admin/class-admin-product-fields.php
+msgid "Printed on invoice and delivery note lines for shipments outside the EU."
+msgstr "Wird bei Sendungen außerhalb der EU auf Rechnungs- und Lieferscheinpositionen gedruckt."
+
+#: admin/class-admin-product-fields.php
+msgid "Range end (days)"
+msgstr "Ende des Zeitraums (Tage)"
+
+#: admin/class-admin-settings-page.php
+msgid "Invoicing"
+msgstr "Rechnungsstellung"
+
+#: admin/class-admin-settings-page.php
+msgid "Content"
+msgstr "Inhalt"
+
+#: admin/class-admin-settings-page.php
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: admin/class-admin-settings-page.php
+msgid "Creates Lexware Office invoices from your WooCommerce orders."
+msgstr "Erstellt Lexware-Office-Rechnungen aus Ihren WooCommerce-Bestellungen."
+
+#: admin/class-admin-settings-page.php
+msgid "Settings sections"
+msgstr "Bereiche der Einstellungen"

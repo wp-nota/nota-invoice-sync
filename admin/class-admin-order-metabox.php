@@ -100,19 +100,23 @@ class Nota_Inv_Admin_Order_Metabox {
 		$edoc_profile = (string) $order->get_meta( NOTA_INV_META_EDOC_PROFILE );
 		$settings   = Nota_Inv_Settings::instance();
 
+		if ( $settings->is( 'test_mode' ) ) {
+			echo '<p class="nota-inv-testmode">' . esc_html__( 'Test mode is on — payloads are logged, nothing is sent.', 'nota-invoice-sync' ) . '</p>';
+		}
+
 		if ( '' !== $invoice_id ) {
-			echo '<p>';
+			echo '<div class="nota-inv-head">';
+			echo '<div class="nota-inv-head-line">';
 
 			if ( '' !== $number ) {
-				echo '<strong>' . esc_html( $number ) . '</strong><br />';
+				echo '<span class="nota-inv-number">' . esc_html( $number ) . '</span>';
 			}
 
 			if ( 'draft' === $status ) {
-				echo '<span class="nota-inv-badge is-warning">' . esc_html__( 'Draft', 'nota-invoice-sync' ) . '</span><br />';
-				echo '<span class="description">' . esc_html__( 'Editable and removable in Lexware Office. Not booked, no e-invoice yet.', 'nota-invoice-sync' ) . '</span>';
+				echo '<span class="nota-inv-badge is-warning">' . esc_html__( 'Draft', 'nota-invoice-sync' ) . '</span>';
 			} elseif ( '' !== $status ) {
 				printf(
-					'<span class="nota-inv-badge is-success">%s</span><br />',
+					'<span class="nota-inv-badge is-success">%s</span>',
 					esc_html(
 						sprintf(
 							/* translators: %s: voucher status such as open or paid. */
@@ -121,28 +125,51 @@ class Nota_Inv_Admin_Order_Metabox {
 						)
 					)
 				);
-				echo '<span class="description">' . esc_html__( 'Permanent, can only be reversed with a credit note.', 'nota-invoice-sync' ) . '</span>';
 
 				if ( '' !== $edoc_profile ) {
 					printf(
-						'<br /><span class="nota-inv-badge is-success">%s</span>',
+						'<span class="nota-inv-badge is-neutral">%s</span>',
 						esc_html( $edoc_profile )
 					);
 				}
 			}
 
-			echo '</p>';
+			echo '</div>';
+
+			if ( 'draft' === $status ) {
+				echo '<p class="nota-inv-head-desc">' . esc_html__( 'Editable and removable in Lexware Office. Not booked, no e-invoice yet.', 'nota-invoice-sync' ) . '</p>';
+			} elseif ( '' !== $status ) {
+				echo '<p class="nota-inv-head-desc">' . esc_html__( 'Permanent, can only be reversed with a credit note.', 'nota-invoice-sync' ) . '</p>';
+			}
+
+			echo '</div>';
 
 			echo '<div class="nota-inv-actions">';
 
 			printf(
-				'<a href="%s" target="_blank" rel="noopener" class="button button-small">%s</a>',
+				'<a href="%s" target="_blank" rel="noopener" class="button">%s <span class="dashicons dashicons-external" aria-hidden="true"></span></a>',
 				esc_url( Nota_Inv_Invoice_Service::deeplink( $invoice_id ) ),
 				esc_html__( 'Open in Lexware Office', 'nota-invoice-sync' )
 			);
 
+			// Pro teaser: real PDF download (admin + customer My Account) has
+			// no code in this edition, only this disabled button and a link
+			// to the Pro page — same finalised-only gate the Pro edition uses.
+			if ( '' !== $status && 'draft' !== $status ) {
+				printf(
+					'<span class="nota-inv-locked-action"><button type="button" class="button" disabled="disabled"><span class="dashicons dashicons-pdf" aria-hidden="true"></span> %s</button> <a href="%s" target="_blank" rel="noopener" class="nota-inv-pro-tag">%s</a></span>',
+					esc_html__( 'Download PDF', 'nota-invoice-sync' ),
+					esc_url( Nota_Inv_Admin_Pro_Link::info_url() ),
+					esc_html__( 'Pro', 'nota-invoice-sync' )
+				);
+			}
+
+			echo '</div>';
+
+			echo '<p class="nota-inv-links">';
+
 			printf(
-				'<a href="%s" class="button button-small">%s</a>',
+				'<a href="%s">%s</a>',
 				esc_url(
 					wp_nonce_url(
 						admin_url( 'admin-post.php?action=' . self::REFRESH_ACTION . '&order_id=' . $order->get_id() ),
@@ -153,7 +180,7 @@ class Nota_Inv_Admin_Order_Metabox {
 			);
 
 			printf(
-				'<a href="%s" class="button button-small">%s</a>',
+				'<a href="%s">%s</a>',
 				esc_url(
 					wp_nonce_url(
 						admin_url( 'admin-post.php?action=' . self::PAYMENT_ACTION . '&order_id=' . $order->get_id() ),
@@ -163,19 +190,7 @@ class Nota_Inv_Admin_Order_Metabox {
 				esc_html__( 'Check payment status', 'nota-invoice-sync' )
 			);
 
-			echo '</div>';
-
-			// Pro teaser: real PDF download (admin + customer My Account) has
-			// no code in this edition, only this muted, non-clickable label —
-			// same finalised-only gate the Pro edition itself uses.
-			if ( '' !== $status && 'draft' !== $status ) {
-				printf(
-					'<p><span style="color:#8c8f94;">%s</span> <a href="%s" target="_blank" rel="noopener">(%s)</a></p>',
-					esc_html__( 'Download PDF', 'nota-invoice-sync' ),
-					esc_url( Nota_Inv_Admin_Pro_Link::info_url() ),
-					esc_html__( 'Pro', 'nota-invoice-sync' )
-				);
-			}
+			echo '</p>';
 
 			$payment_info = get_transient( 'nota_inv_payment_' . $order->get_id() );
 
@@ -186,16 +201,12 @@ class Nota_Inv_Admin_Order_Metabox {
 				echo '</p>';
 			}
 		} else {
-			echo '<p>' . esc_html__( 'No invoice has been created for this order yet.', 'nota-invoice-sync' ) . '</p>';
+			echo '<p class="nota-inv-empty">' . esc_html__( 'No invoice has been created for this order yet.', 'nota-invoice-sync' ) . '</p>';
 		}
 
 		if ( '' !== $error ) {
 			echo '<div class="nota-inv-notice-inline"><strong>' . esc_html__( 'Last error:', 'nota-invoice-sync' ) . '</strong><br />';
 			echo esc_html( $error ) . '</div>';
-		}
-
-		if ( $settings->is( 'test_mode' ) ) {
-			echo '<p><em>' . esc_html__( 'Test mode is on — payloads are logged, nothing is sent.', 'nota-invoice-sync' ) . '</em></p>';
 		}
 
 		$this->render_create_button( $order, $invoice_id, $status );
@@ -225,7 +236,7 @@ class Nota_Inv_Admin_Order_Metabox {
 
 		if ( '' === $invoice_id ) {
 			printf(
-				'<p><a href="%s" class="button button-primary">%s</a></p>',
+				'<p class="nota-inv-create"><a href="%s" class="button button-primary">%s</a></p>',
 				esc_url( $url ),
 				esc_html__( 'Create invoice now', 'nota-invoice-sync' )
 			);
@@ -269,15 +280,32 @@ class Nota_Inv_Admin_Order_Metabox {
 			return;
 		}
 
-		echo '<div class="nota-inv-subcard">';
-		echo '<p><strong>' . esc_html__( 'Credit note', 'nota-invoice-sync' ) . '</strong></p>';
+		self::locked_section_open( 'undo', __( 'Credit note', 'nota-invoice-sync' ) );
 		echo '<p><button type="button" class="button button-small" disabled="disabled">' . esc_html__( 'Create credit note for a refund', 'nota-invoice-sync' ) . '</button></p>';
 		printf(
 			'<p class="description"><strong><a href="%s" target="_blank" rel="noopener">%s →</a></strong></p>',
 			esc_url( Nota_Inv_Admin_Pro_Link::info_url() ),
 			esc_html__( 'Credit notes (Gutschrift) for refunds — itemised with the right tax rates and emailed to the customer — are available in Nota Invoice Sync Pro', 'nota-invoice-sync' )
 		);
-		echo '</div>';
+		echo '</div></details>';
+	}
+
+	/**
+	 * Opens a Pro teaser row, styled like the Pro edition's document
+	 * sections but closed and tagged PRO. Markup only.
+	 *
+	 * @param string $icon  Dashicons name without the "dashicons-" prefix.
+	 * @param string $title Section title.
+	 * @return void
+	 */
+	private static function locked_section_open( $icon, $title ) {
+		echo '<details class="nota-inv-doc nota-inv-locked">';
+		echo '<summary>';
+		echo '<span class="dashicons dashicons-' . esc_attr( $icon ) . '" aria-hidden="true"></span>';
+		echo '<span class="nota-inv-doc-title">' . esc_html( $title ) . '</span>';
+		echo '<span class="nota-inv-pro-tag">PRO</span>';
+		echo '</summary>';
+		echo '<div class="nota-inv-doc-body">';
 	}
 
 	/**
@@ -293,15 +321,18 @@ class Nota_Inv_Admin_Order_Metabox {
 			return;
 		}
 
-		echo '<div class="nota-inv-subcard">';
-		echo '<p><strong>' . esc_html__( 'Delivery note', 'nota-invoice-sync' ) . '</strong></p>';
+		self::locked_section_open( 'car', __( 'Delivery note', 'nota-invoice-sync' ) );
 		echo '<p><button type="button" class="button button-small" disabled="disabled">' . esc_html__( 'Create delivery note (PDF)', 'nota-invoice-sync' ) . '</button></p>';
 		printf(
 			'<p class="description"><strong><a href="%s" target="_blank" rel="noopener">%s →</a></strong></p>',
 			esc_url( Nota_Inv_Admin_Pro_Link::info_url() ),
 			esc_html__( 'Delivery notes (Lieferschein) from Lexware Office, also bulk-printed as one PDF, are available in Nota Invoice Sync Pro', 'nota-invoice-sync' )
 		);
-		// Once per order box: this teaser is the last Pro hint in it.
+		echo '</div></details>';
+
+		// Once per order box: this teaser is the last Pro hint in it. Kept
+		// outside the closed row so it stays visible.
+		echo '<div class="nota-inv-trial">';
 		Nota_Inv_Admin_Pro_Link::render_trial_line();
 		echo '</div>';
 	}
